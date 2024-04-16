@@ -8,6 +8,7 @@
   <body>
     <form>
       <fieldset class="beverage">
+        <button type="button" class="remove-button">+ Добавить напиток</button>
         <h4 class="beverage-count">Напиток №1</h4>
         <label class="field">
           <span class="label-text">Я буду</span>
@@ -55,6 +56,11 @@
             <span>корицу</span>
           </label>
         </div>
+      <div class="field">
+        <label for="extraInfo">И еще вот что:</label>
+        <textarea id="extraInfo" rows="3" cols="30"></textarea>
+        <div class="output-text"></div>
+      </div>
       </fieldset>
       <div>
         <button type="button" class="add-button">+ Добавить напиток</button>
@@ -62,6 +68,7 @@
       <div style="margin-top: 30px">
         <button type="submit" class="submit-button">Готово</button>
       </div>
+
     </form>
 
     <script src="index.js"></script>
