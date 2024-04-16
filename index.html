@@ -4,6 +4,51 @@
     <meta charset="UTF-8" />
     <title>Заказ кофе</title>
     <link rel="stylesheet" href="styles.css" />
+	<style>
+		.delete-button {
+			position: absolute;
+			right: 30px;
+		}
+
+    #overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+        display: none;
+    }
+
+    #order {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 500px;
+        max-height: 80vh;
+        overflow-y: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        z-index: 2;
+        display: none;
+    }
+
+    #order-content {
+        margin-bottom: 20px;
+    }
+
+    #close-order {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 20px;
+    }
+	</style>
   </head>
   <body>
     <form>
