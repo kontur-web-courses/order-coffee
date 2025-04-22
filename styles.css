@@ -2,6 +2,7 @@
     border: 1px solid #eee;
     margin: 15px 0;
     padding: 15px;
+    position: relative;
 }
 
 .beverage-count {
@@ -15,17 +16,17 @@
 
 .label-text {
     display: inline-block;
-    width: 80px;
+    width: 100px;
 }
 
 .checkbox-label {
-    margin-bottom: 5px;
     display: inline-block;
+    margin-bottom: 5px;
 }
 
 .checkbox-field {
-    margin: 5px 0;
     display: block;
+    margin: 5px 0;
 }
 
 .add-button {
@@ -45,3 +46,101 @@
     border-radius: 5px;
 }
 
+.user-text-output {
+    margin-top: 5px;
+    min-height: 1.2em;
+    white-space: pre-wrap;
+}
+
+.remove-button {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+
+#modal-overlay > div {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#modal-overlay h3 {
+    margin: 0 0 12px;
+}
+
+#modal-overlay p {
+    margin: 0 0 18px;
+    font-size: 15px;
+}
+
+
+#modal-overlay table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#modal-overlay th,
+#modal-overlay td {
+    padding: 6px 12px;
+    text-align: left;
+    vertical-align: top;
+    white-space: normal;
+    word-break: break-word;
+}
+
+#modal-overlay th {
+    border-bottom: 1px solid #d8d8d8;
+    font-weight: 600;
+}
+
+
+#modal-overlay th:nth-child(1),
+#modal-overlay td:nth-child(1) {
+    width: 18%;
+}
+
+#modal-overlay th:nth-child(2),
+#modal-overlay td:nth-child(2) {
+    width: 22%;
+}
+
+#modal-overlay th:nth-child(3),
+#modal-overlay td:nth-child(3) {
+    width: 28%;
+}
+
+#modal-overlay th:nth-child(4),
+#modal-overlay td:nth-child(4) {
+    width: 32%;
+}
+
+#modal-overlay input[type="time"] {
+    padding: 4px 6px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#modal-overlay button {
+    cursor: pointer;
+}
+
+#modal-overlay input[type="time"].error {
+    border-color: #e60000 !important;
+}
