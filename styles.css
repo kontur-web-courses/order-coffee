@@ -45,3 +45,97 @@
     border-radius: 5px;
 }
 
+.remove-button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: transparent;
+    border: none;
+    font-size: 20px;
+    color: red;
+    cursor: pointer;
+}
+
+fieldset {
+    position: relative;
+}
+
+.textarea-label {
+    display: block;
+    margin-top: 10px;
+}
+
+.additional-notes {
+    width: 100%;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.preview-text {
+    margin-top: 5px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    text-align: center;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-text {
+    font-size: 18px;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.order-table th,
+.order-table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.time-label {
+    display: block;
+    margin-top: 15px;
+}
+
+.time-input {
+    font-size: 16px;
+}
+
+/* Optional: style confirm button */
+.confirm {
+    /* Add button styles here */
+}
