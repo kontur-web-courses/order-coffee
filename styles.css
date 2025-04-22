@@ -115,3 +115,17 @@
 #order-table tr:nth-child(even) {
   background-color: #f9f9f9;
 }
+
+.notes {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.notes-preview {
+  margin-top: 5px;
+  padding: 8px;
+  border: 1px dashed #ccc;
+  background-color: #f9f9f9;
+}
