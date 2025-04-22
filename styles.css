@@ -45,3 +45,110 @@
     border-radius: 5px;
 }
 
+.beverage {
+    position: relative;
+}
+
+.delete-button {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+}
+
+/* Оверлей */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Окно модалки */
+.modal-window {
+    background: #fff;
+    width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+/* Кнопка закрытия */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Заголовок */
+.modal-header {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Таблица */
+.modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+.modal-table th,
+.modal-table td {
+    border-bottom: 1px solid #ccc;
+    padding: 5px 10px;
+    text-align: left;
+}
+
+/* Поле времени */
+.time-label {
+    display: block;
+    margin-bottom: 5px;
+}
+.time-input {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    margin-bottom: 20px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.time-input-error {
+    border-color: red;
+}
+
+/* Кнопка «Оформить» */
+.confirm-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: orange;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Превью пожеланий */
+.preview {
+    margin-top: 5px;
+    color: #333;
+    font-size: 14px;
+}
