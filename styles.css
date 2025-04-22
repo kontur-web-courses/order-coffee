@@ -4,6 +4,14 @@
     padding: 15px;
 }
 
+.delete-button {
+   margin-bottom: 10px
+}
+
+.delete-button:hover {
+    color: #f00;
+}
+
 .beverage-count {
     margin: 0 0 15px;
 }
