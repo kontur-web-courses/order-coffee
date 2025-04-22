@@ -129,3 +129,44 @@
   border: 1px dashed #ccc;
   background-color: #f9f9f9;
 }
+
+
+.time-selection {
+    margin: 20px 0;
+    padding: 10px 0;
+  }
+  
+  .time-selection label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+  }
+  
+  .time-input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  
+  .time-input.invalid {
+    border-color: red;
+  }
+  
+  .submit-order {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .submit-order:hover {
+    background-color: #45a049;
+  }

@@ -72,7 +72,7 @@
       </div>
     </form>
 
-    <div class="modal-overlay" id="modal-overlay" style="display: none">
+    <div class="modal-overlay" id="modal-overlay" style="display: none;">
       <div class="modal">
         <button class="modal-close">×</button>
         <div class="modal-content">
@@ -83,10 +83,17 @@
                 <th>Напиток</th>
                 <th>Молоко</th>
                 <th>Дополнительно</th>
+                <th>Пожелания</th>
               </tr>
             </thead>
             <tbody></tbody>
           </table>
+          <div class="time-selection">
+            <label>Выберите время заказа:
+              <input type="time" id="order-time" class="time-input">
+            </label>
+          </div>
+          <button class="submit-order">Оформить</button>
         </div>
       </div>
     </div>
