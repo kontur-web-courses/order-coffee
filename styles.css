@@ -1,47 +1,172 @@
 .beverage {
-    border: 1px solid #eee;
-    margin: 15px 0;
-    padding: 15px;
+  border: 1px solid #eee;
+  margin: 15px 0;
+  padding: 15px;
+}
+
+.delete-button {
+  margin-bottom: 10px;
+}
+
+.delete-button:hover {
+  color: #f00;
 }
 
 .beverage-count {
-    margin: 0 0 15px;
+  margin: 0 0 15px;
 }
 
 .field {
-    display: block;
-    margin-bottom: 10px;
+  display: block;
+  margin-bottom: 10px;
 }
 
 .label-text {
-    display: inline-block;
-    width: 80px;
+  display: inline-block;
+  width: 80px;
 }
 
 .checkbox-label {
-    margin-bottom: 5px;
-    display: inline-block;
+  margin-bottom: 5px;
+  display: inline-block;
 }
 
 .checkbox-field {
-    margin: 5px 0;
-    display: block;
+  margin: 5px 0;
+  display: block;
 }
 
 .add-button {
-    border: none;
-    background: none;
-    padding: 10px;
-    color: rgba(0, 27, 255, 0.82);
-    font-size: 14px;
-    text-decoration: underline dashed;
-    cursor: pointer;
+  border: none;
+  background: none;
+  padding: 10px;
+  color: rgba(0, 27, 255, 0.82);
+  font-size: 14px;
+  text-decoration: underline dashed;
+  cursor: pointer;
 }
 
 .submit-button {
-    font-size: 16px;
-    padding: 7px 15px;
-    border: 2px solid orange;
-    border-radius: 5px;
+  font-size: 16px;
+  padding: 7px 15px;
+  border: 2px solid orange;
+  border-radius: 5px;
 }
 
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  width: 500px;
+  padding: 40px 20px 20px;
+  border-radius: 5px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #999;
+}
+
+.modal-close:hover {
+  color: #333;
+}
+
+.modal-content {
+  padding: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+#order-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+#order-table th,
+#order-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+#order-table th {
+  background-color: #f2f2f2;
+}
+
+#order-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.notes {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.notes-preview {
+  margin-top: 5px;
+  padding: 8px;
+  border: 1px dashed #ccc;
+  background-color: #f9f9f9;
+}
+
+
+.time-selection {
+    margin: 20px 0;
+    padding: 10px 0;
+  }
+  
+  .time-selection label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+  }
+  
+  .time-input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  
+  .time-input.invalid {
+    border-color: red;
+  }
+  
+  .submit-order {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .submit-order:hover {
+    background-color: #45a049;
+  }
