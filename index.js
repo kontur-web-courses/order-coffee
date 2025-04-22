@@ -91,4 +91,46 @@ document.addEventListener('DOMContentLoaded', function () {
       modalOverlay.style.display = 'none';
     }
   });
+
+  // 4 и 5 пункт
+  function getDrinkWord(count) {
+    const lastTwo = count % 100;
+    const lastOne = count % 10;
+
+    if (lastTwo >= 11 && lastTwo <= 19) {
+      return 'напитков';
+    }
+
+    if (lastOne === 1) {
+      return 'напиток';
+    }
+
+    if (lastOne >= 2 && lastOne <= 4) {
+      return 'напитка';
+    }
+
+    return 'напитков';
+  }
+
+  submitButton.addEventListener('click', function (e) {
+    e.preventDefault();
+    const drinkCount = document.querySelectorAll('.beverage').length;
+    const drinkWord = getDrinkWord(drinkCount);
+
+    document.getElementById(
+      'modal-content'
+    ).textContent = `Вы заказали ${drinkCount} ${drinkWord}`;
+
+    modalOverlay.style.display = 'flex';
+  });
+
+  modalClose.addEventListener('click', function () {
+    modalOverlay.style.display = 'none';
+  });
+
+  modalOverlay.addEventListener('click', function (e) {
+    if (e.target === modalOverlay) {
+      modalOverlay.style.display = 'none';
+    }
+  });
 });
