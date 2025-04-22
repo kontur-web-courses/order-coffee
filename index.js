@@ -133,4 +133,69 @@ document.addEventListener('DOMContentLoaded', function () {
       modalOverlay.style.display = 'none';
     }
   });
+
+  // 6 point
+  submitButton.addEventListener('click', function (e) {
+    e.preventDefault();
+    const drinkCount = document.querySelectorAll('.beverage').length;
+    const drinkWord = getDrinkWord(drinkCount);
+
+    document.getElementById(
+      'drinks-count'
+    ).textContent = `Вы заказали ${drinkCount} ${drinkWord}`;
+
+    const tableBody = document.querySelector('#order-table tbody');
+    tableBody.innerHTML = '';
+
+    document.querySelectorAll('.beverage').forEach((beverage) => {
+      const row = document.createElement('tr');
+
+      const drinkCell = document.createElement('td');
+      drinkCell.textContent =
+        beverage.querySelector('select').options[
+          beverage.querySelector('select').selectedIndex
+        ].text;
+      row.appendChild(drinkCell);
+
+      const milkCell = document.createElement('td');
+      const selectedMilk = beverage.querySelector(
+        'input[name^="milk"]:checked'
+      );
+      milkCell.textContent = getMilkText(selectedMilk.value);
+      row.appendChild(milkCell);
+
+      const optionsCell = document.createElement('td');
+      const selectedOptions = Array.from(
+        beverage.querySelectorAll('input[name="options"]:checked')
+      )
+        .map((checkbox) => getOptionText(checkbox.value))
+        .join(', ');
+      optionsCell.textContent = selectedOptions;
+      row.appendChild(optionsCell);
+
+      tableBody.appendChild(row);
+    });
+
+    modalOverlay.style.display = 'flex';
+  });
+
+  function getMilkText(value) {
+    const milkTexts = {
+      usual: 'обычное',
+      'no-fat': 'обезжиренное',
+      soy: 'соевое',
+      coconut: 'кокосовое',
+    };
+    return milkTexts[value] || '';
+  }
+
+  function getOptionText(value) {
+    const optionTexts = {
+      'whipped cream': 'взбитые сливки',
+      marshmallow: 'зефирки',
+      chocolate: 'шоколад',
+      cinnamon: 'корица',
+    };
+    return optionTexts[value] || '';
+  }
 });
