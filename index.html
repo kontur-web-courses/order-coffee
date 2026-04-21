@@ -56,6 +56,15 @@
             <span>корицу</span>
           </label>
         </div>
+        <div class="field wishes-field" style="margin-top: 15px;">
+          <label>
+            <span class="label-text">И еще вот что</span><br>
+            <textarea name="wishes" rows="3" class="wishes-input" style="width: 100%; max-width: 400px; margin-top: 5px;"></textarea>
+          </label>
+          <div class="wishes-output-container" style="margin-top: 10px; font-style: italic; color: #555;">
+            <span class="wishes-output"></span>
+          </div>
+        </div>
       </fieldset>
       <div>
         <button type="button" class="add-button">+ Добавить напиток</button>
@@ -76,10 +85,20 @@
               <th>Напиток</th>
               <th>Молоко</th>
               <th>Дополнительно</th>
+              <th>Пожелания</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
+        <div style="margin-top: 25px;">
+          <label>
+            <span>Выберите время заказа: </span>
+            <input type="time" class="order-time" required>
+          </label>
+        </div>
+        <div style="margin-top: 20px; text-align: center;">
+          <button type="button" class="checkout-button">Оформить</button>
+        </div>
       </div>
     </div>
 

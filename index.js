@@ -20,6 +20,12 @@ document.querySelector('.add-button').addEventListener('click', () => {
     checkbox.checked = false;
   });
 
+  const textarea = newForm.querySelector('.wishes-input');
+  if (textarea) textarea.value = '';
+  
+  const wishesOutput = newForm.querySelector('.wishes-output');
+  if (wishesOutput) wishesOutput.innerHTML = '';
+
   const select = newForm.querySelector('select');
   select.value = 'espresso';
 
@@ -84,12 +90,14 @@ function buildOrderTable() {
     const drinkName = fieldset.querySelector('select').selectedOptions[0].textContent;
     const milkValue = fieldset.querySelector('input[type="radio"]:checked')?.value || '';
     const additionalText = getAdditionalText(fieldset);
+    const wishesHTML = fieldset.querySelector('.wishes-output').innerHTML;
 
     const row = document.createElement('tr');
     row.innerHTML = `
       <td>${drinkName}</td>
       <td>${getMilkText(milkValue)}</td>
       <td>${additionalText}</td>
+      <td>${wishesHTML}</td>
     `;
     tbody.appendChild(row);
   });
@@ -144,3 +152,48 @@ function updateRemoveButtons() {
 }
 
 updateRemoveButtons();
+
+document.addEventListener('input', (e) => {
+  if (e.target.classList.contains('wishes-input')) {
+    const text = String(e.target.value);
+    
+    const formatted = text.replace(/(срочно|быстрее|побыстрее|скорее|поскорее|очень нужно)/gi, '<b>$1</b>');
+    
+    const container = e.target.closest('.beverage');
+    if (container) {
+      const outputContainer = container.querySelector('.wishes-output');
+      if (outputContainer) {
+        outputContainer.innerHTML = formatted;
+      }
+    }
+  }
+});
+
+const checkoutButton = document.querySelector('.checkout-button');
+if (checkoutButton) {
+  checkoutButton.addEventListener('click', () => {
+    const timeInput = document.querySelector('.order-time');
+    
+    if (!timeInput.value) {
+      timeInput.style.borderColor = 'red';
+      return;
+    }
+    
+    const [selectedHours, selectedMinutes] = timeInput.value.split(':').map(Number);
+    const now = new Date();
+    const currentHours = now.getHours();
+    const currentMinutes = now.getMinutes();
+    
+    const isPastTime = selectedHours < currentHours || 
+                       (selectedHours === currentHours && selectedMinutes < currentMinutes);
+                       
+    if (isPastTime) {
+      timeInput.style.borderColor = 'red';
+      alert("Мы не умеем перемещаться во времени. Выберите время позже, чем текущее");
+    } else {
+      timeInput.style.borderColor = '';
+      modalOverlay.classList.add('hidden');
+    }
+  });
+}
+
