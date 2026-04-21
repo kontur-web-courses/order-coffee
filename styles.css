@@ -45,3 +45,8 @@
     border-radius: 5px;
 }
 
+.beverage-close-container{
+    display: flex;
+    justify-content: space-between;
+}
+
