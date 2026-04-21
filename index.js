@@ -8,7 +8,7 @@ const orderTableBody = document.querySelector('.order-table-body');
 
 const milkLabels = {
   usual: 'обычное',
-  'no-fat': 'обезжиренное',
+  'no fat': 'обезжиренное',
   soy: 'соевое',
   coconut: 'кокосовое',
 };
