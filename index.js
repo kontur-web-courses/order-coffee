@@ -9,7 +9,7 @@ const beverageTemplate = beveragesContainer.querySelector('.beverage').cloneNode
 
 const milkLabels = {
   usual: 'обычное',
-  'no-fat': 'обезжиренное',
+  'no fat': 'обезжиренное',
   soy: 'соевое',
   coconut: 'кокосовое',
 };
