@@ -45,3 +45,36 @@
     border-radius: 5px;
 }
 
+.lightbox{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    width: 640px;
+    margin: auto auto;
+    text-align: center;
+    background-color: white;
+    gap: 10px;
+    padding: 10px;
+}
+.lightbox-close{
+    position: absolute;
+    right:0;
+}
+.overlay{
+    display: none;
+    justify-content: center;
+    position:fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+}
+.overlay.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
