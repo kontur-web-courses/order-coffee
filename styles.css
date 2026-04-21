@@ -8,6 +8,11 @@
     margin: 0 0 15px;
 }
 
+.beverage-header {
+    display: flex;
+    justify-content: space-between;
+}
+
 .field {
     display: block;
     margin-bottom: 10px;
@@ -45,3 +50,59 @@
     border-radius: 5px;
 }
 
+.hidden {
+    display: none;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-text {
+    margin: 12px 0 0;
+    font-size: 20px;
+}
+
+.order-table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+}
+
+.order-table th,
+.order-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.order-table th {
+    background: #f7f7f7;
+}
