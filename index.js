@@ -2,14 +2,15 @@ document.addEventListener('click', function (event) {
     if (event.target.classList.contains('add-button')) {
         const currentForm = document.querySelector('.beverage');
         const newForm = currentForm.cloneNode(true);
+        const count = document.querySelectorAll('.beverage').length + 1;
         newForm.querySelectorAll('input[type="checkbox"]').forEach(input => {
             input.checked = false;
         });
         newForm.querySelectorAll('input[type="radio"]').forEach(input => {
+            input.name = `milk${count}`;
             input.checked = input.value === 'usual';
         });
         newForm.querySelector('select').value = 'capuccino';
-        const count = document.querySelectorAll('.beverage').length + 1;
         newForm.querySelector('.beverage-count').textContent = `Напиток №${count}`;
         document.querySelector('form').insertBefore(
             newForm,
@@ -22,7 +23,6 @@ document.addEventListener('click', function (event) {
 
     if (event.target.classList.contains('clear-icon')) {
         const beverage = event.target.closest('.beverage');
-
         const all = document.querySelectorAll('.beverage');
         if (all.length === 1) {
             return;
@@ -68,3 +68,36 @@ window.addEventListener('click', (event) => {
         modal.classList.remove('active');
     }
 });
+
+openModal.addEventListener('click', (event) => {
+    event.preventDefault();
+    const beverages = document.querySelectorAll('.beverage');
+    const tableContainer = document.getElementById('orderTable');
+    let tableHTML = `
+        <table border="1" style="width:100%; border-collapse: collapse; margin-top: 15px;">
+            <tr>
+                <th>Напиток</th>
+                <th>Молоко</th>
+                <th>Дополнительно</th>
+            </tr>
+    `;
+    beverages.forEach(beverage => {
+        const drink = beverage.querySelector('select option:checked').textContent;
+        const milkInput = beverage.querySelector('input[type="radio"]:checked');
+        const milk = milkInput ? milkInput.nextElementSibling.textContent : '-';
+        const options = Array.from(
+            beverage.querySelectorAll('input[type="checkbox"]:checked')
+        ).map(input => input.nextElementSibling.textContent);
+        tableHTML += `
+            <tr>
+                <td>${drink}</td>
+                <td>${milk}</td>
+                <td>${options.join(', ') || '-'}</td>
+            </tr>
+        `;
+    });
+    tableHTML += `</table>`;
+    tableContainer.innerHTML = tableHTML;
+    modal.classList.add('active');
+});
+
