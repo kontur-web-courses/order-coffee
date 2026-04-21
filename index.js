@@ -12,22 +12,20 @@ openBtn.addEventListener('click', (e) => {
 });
 
 closeBtn.addEventListener('click', () => {
-modal.classList.remove('active');
+    modal.classList.remove('active');
 });
 
 modal.addEventListener('click', (e) => {
-  if (e.target === modal) {
-    modal.classList.remove('active');
-  }
+    if (e.target === modal) {
+        modal.classList.remove('active');
+    }
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modal.classList.contains('active')) {
-    modal.classList.remove('active');
-  }
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+        modal.classList.remove('active');
+    }
 });
-
-document.getElementById('closeModalBtn').addEventListener('click', () => {})
 
 document.getElementsByClassName('add-button')[0].addEventListener('click', (e) => {
     e.target.insertAdjacentHTML( "beforebegin", `<fieldset class="beverage">
@@ -85,24 +83,66 @@ document.getElementsByClassName('add-button')[0].addEventListener('click', (e) =
 })
 
 function getDrinkWordForm(count) {
-  const lastTwoDigits = count % 100;
-  const lastDigit = count % 10;
+    const lastTwoDigits = count % 100;
+    const lastDigit = count % 10;
 
-  if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
+    if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
+        return 'напитков';
+    }
+    if (lastDigit === 1) {
+        return 'напиток';
+    }
+    if (lastDigit >= 2 && lastDigit <= 4) {
+        return 'напитка';
+    }
     return 'напитков';
-  }
-  if (lastDigit === 1) {
-    return 'напиток';
-  }
-  if (lastDigit >= 2 && lastDigit <= 4) {
-    return 'напитка';
-  }
-  return 'напитков';
 }
 
 function updateModalMessage() {
-  const beverageBlocks = document.querySelectorAll('.beverage');
-  const count = numDrink;
-  const wordForm = getDrinkWordForm(count);
-  orderMessage.textContent = `Вы заказали ${count} ${wordForm}`;
+    orderMessage.innerHTML = generateReceipt();
+}
+
+function generateReceipt() {
+    const beverages = document.querySelectorAll('.beverage');
+    const rows = [];
+    
+    for (let beverage of beverages) {
+        const drinkSelect = beverage.querySelector('select');
+        const drinkName = drinkSelect.options[drinkSelect.selectedIndex].text;
+        
+        const milkRadio = beverage.querySelector('input[type="radio"]:checked');
+        const milkType = milkRadio ? milkRadio.nextElementSibling.textContent : '—';
+        
+        const checkboxes = beverage.querySelectorAll('input[type="checkbox"]:checked');
+        const toppings = Array.from(checkboxes).map(cb => {
+        switch(cb.value) {
+            case 'whipped cream': return 'взбитые сливки';
+            case 'marshmallow': return 'зефирки';
+            case 'chocolate': return 'шоколад';
+            case 'cinnamon': return 'корица';
+            default: return cb.value;
+        }
+        }).join(', ') || '—';
+        
+        rows.push({ drinkName, milkType, toppings });
+    }
+    
+    let tableHtml = '<table style="width:100%; border-collapse: collapse; margin-top: 15px;">';
+    tableHtml += '<thead><tr><th>Напиток</th><th>Молоко</th><th>Дополнительно</th></tr></thead><tbody>';
+    
+    for (let row of rows) {
+        tableHtml += `<tr>
+        <td style="border:1px solid #ddd; padding:8px;">${row.drinkName}</td>
+        <td style="border:1px solid #ddd; padding:8px;">${row.milkType}</td>
+        <td style="border:1px solid #ddd; padding:8px;">${row.toppings}</td>
+        </tr>`;
+    }
+    
+    tableHtml += '</tbody></table>';
+    
+    const totalDrinks = rows.length;
+    const word = getDrinkWordForm(totalDrinks);
+    const summary = `<p>Вы заказали ${totalDrinks} ${word}:</p>`;
+    
+    return summary + tableHtml;
 }
