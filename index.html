@@ -9,7 +9,7 @@
     <form class="order-form">
       <div class="beverages">
         <fieldset class="beverage">
-          <button type="button" class="remove-beverage" aria-label="Удалить напиток">
+          <button type="button" class="remove-beverage">
             &times;
           </button>
           <h4 class="beverage-count">Напиток №1</h4>
@@ -71,14 +71,14 @@
       <div>
         <button type="button" class="add-button">+ Добавить напиток</button>
       </div>
-      <div style="margin-top: 30px">
+      <div class="submit-actions">
         <button type="button" class="submit-button">Готово</button>
       </div>
     </form>
 
     <div class="modal-overlay">
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button type="button" class="modal-close" aria-label="Закрыть">
+      <div class="modal" role="dialog">
+        <button type="button" class="modal-close">
           &times;
         </button>
         <h3 class="modal-title" id="modal-title">Заказ принят!</h3>

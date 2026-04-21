@@ -9,8 +9,10 @@ const orderTimeInput = document.querySelector('.order-time-input');
 const confirmButton = document.querySelector('.confirm-button');
 const beverageTemplate = beveragesContainer.querySelector('.beverage').cloneNode(true);
 
-const urgentWordsPattern =
+const URGENT_WORDS_PATTERN =
     /(^|[^A-Za-zА-Яа-яЁё0-9])(очень\s+нужно|побыстрее|быстрее|поскорее|скорее|срочно)(?=$|[^A-Za-zА-Яа-яЁё0-9])/gi;
+const TIME_ERROR_MESSAGE =
+    'Мы не умеем перемещаться во времени. Выберите время позже, чем текущее';
 
 const milkLabels = {
     usual: 'обычное',
@@ -36,16 +38,18 @@ function escapeHtml(value) {
 }
 
 function formatWishText(value) {
-    const escapedText = escapeHtml(value);
-
-    return escapedText.replace(urgentWordsPattern, (match, prefix, phrase) => {
-        return `${prefix}<b>${phrase}</b>`;
+    return escapeHtml(value).replace(URGENT_WORDS_PATTERN, (_, prefix, phrase) => {
+      return `${prefix}<b>${phrase}</b>`;
     });
 }
 
 function updateWishPreview(beverage) {
     const wishInput = beverage.querySelector('.wish-input');
     const wishPreview = beverage.querySelector('.wish-preview');
+
+    if (!wishInput || !wishPreview) {
+        return;
+    }
 
     wishPreview.innerHTML = formatWishText(wishInput.value);
 }
@@ -114,11 +118,14 @@ function syncBeverages() {
             input.name = `milk-${number}`;
         });
 
-        if (!beverage.querySelector('input[type="radio"]:checked') && milkInputs[0]) {
+        if (!beverage.querySelector('input[type="radio"]:checked') && milkInputs.length > 0) {
             milkInputs[0].checked = true;
         }
 
-        removeButton.disabled = !canRemove;
+        if (removeButton) {
+            removeButton.disabled = !canRemove;
+        }
+
         updateWishPreview(beverage);
     });
 }
@@ -156,6 +163,18 @@ function handleBeveragesInput(event) {
     updateWishPreview(beverage);
 }
 
+function createOrderRow(values) {
+    const row = document.createElement('tr');
+
+    values.forEach((value) => {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.append(cell);
+    });
+
+    return row;
+}
+
 function renderOrderInfo() {
     const beverages = beveragesContainer.querySelectorAll('.beverage');
     const count = beverages.length;
@@ -164,46 +183,42 @@ function renderOrderInfo() {
     orderTableBody.innerHTML = '';
 
     beverages.forEach((beverage) => {
-        const selectedDrink = beverage.querySelector('select option:checked').textContent;
+        const selectedDrinkOption = beverage.querySelector('select option:checked');
+        const selectedDrink = selectedDrinkOption ? selectedDrinkOption.textContent : '-';
         const selectedMilkInput = beverage.querySelector('input[type="radio"]:checked');
-        const selectedMilkValue = selectedMilkInput ? selectedMilkInput.value : '';
-        const selectedMilk = milkLabels[selectedMilkValue] || '-';
+        const selectedMilk = selectedMilkInput ? milkLabels[selectedMilkInput.value] || '-' : '-';
 
-        const selectedOptions = Array.from(
-            beverage.querySelectorAll('input[type="checkbox"]:checked')
-        ).map((checkbox) => optionLabels[checkbox.value] || checkbox.value);
+       const selectedOptions = Array.from(
+           beverage.querySelectorAll('input[type="checkbox"]:checked')
+       ).map((checkbox) => optionLabels[checkbox.value] || checkbox.value);
 
-        const optionsText = selectedOptions.length ? selectedOptions.join(', ') : '-';
+        const optionsText = selectedOptions.length > 0 ? selectedOptions.join(', ') : '-';
         const wishInput = beverage.querySelector('.wish-input');
-        const wishText = wishInput ? wishInput.value.trim() : '';
-        const wishValue = wishText || '-';
+        const wishValue = wishInput && wishInput.value.trim() ? wishInput.value.trim() : '-';
 
-        const row = document.createElement('tr');
-        [selectedDrink, selectedMilk, optionsText, wishValue].forEach((value) => {
-            const cell = document.createElement('td');
-            cell.textContent = value;
-            row.append(cell);
-        });
-
-        orderTableBody.append(row);
+        orderTableBody.append(createOrderRow([selectedDrink, selectedMilk, optionsText, wishValue]));
     });
+}
+
+function clearTimeError() {
+    orderTimeInput.classList.remove('error');
 }
 
 function openModal() {
     renderOrderInfo();
-    orderTimeInput.classList.remove('error');
+    clearTimeError();
     modalOverlay.classList.add('is-open');
 }
 
 function closeModal() {
-    orderTimeInput.classList.remove('error');
+    clearTimeError();
     modalOverlay.classList.remove('is-open');
 }
 
 function confirmOrder() {
     if (isSelectedTimeEarlierThanCurrent()) {
         orderTimeInput.classList.add('error');
-        alert('Мы не умеем перемещаться во времени. Выберите время позже, чем текущее');
+        alert(TIME_ERROR_MESSAGE);
         return;
     }
 
@@ -217,8 +232,6 @@ readyButton.addEventListener('click', openModal);
 
 modalCloseButton.addEventListener('click', closeModal);
 confirmButton.addEventListener('click', confirmOrder);
-orderTimeInput.addEventListener('input', () => {
-    orderTimeInput.classList.remove('error');
-});
+orderTimeInput.addEventListener('input', clearTimeError);
 
 syncBeverages();
