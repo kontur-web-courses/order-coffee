@@ -53,6 +53,36 @@
     display: block;
 }
 
+.wish-content {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.wish-input {
+    width: 220px;
+    max-width: 100%;
+    min-height: 90px;
+    padding: 8px;
+    border: 1px solid #cfcfcf;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font: inherit;
+    resize: vertical;
+}
+
+.wish-preview {
+    flex: 1;
+    min-height: 90px;
+    margin: 0;
+    padding: 8px;
+    border: 1px dashed #d9d9d9;
+    border-radius: 4px;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .add-button {
     border: none;
     background: none;
@@ -118,3 +148,46 @@
     padding: 8px;
 }
 
+.order-time-field {
+    margin-top: 16px;
+}
+
+.order-time-label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.order-time-input {
+    height: 34px;
+    padding: 4px 8px;
+    border: 1px solid #bfbfbf;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.order-time-input.error {
+    border-color: #e23d3d;
+}
+
+.modal-actions {
+    margin-top: 16px;
+}
+
+.confirm-button {
+    font-size: 15px;
+    padding: 7px 14px;
+    border: 2px solid #3c9141;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+}
+
+@media (max-width: 680px) {
+    .wish-content {
+        flex-direction: column;
+    }
+
+    .wish-input {
+        width: 100%;
+    }
+}

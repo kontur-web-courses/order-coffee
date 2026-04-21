@@ -9,7 +9,7 @@
     <form class="order-form">
       <div class="beverages">
         <fieldset class="beverage">
-          <button type="button" class="remove-beverage">
+          <button type="button" class="remove-beverage" aria-label="Удалить напиток">
             &times;
           </button>
           <h4 class="beverage-count">Напиток №1</h4>
@@ -59,6 +59,13 @@
               <span>корицу</span>
             </label>
           </div>
+          <div class="field">
+            <span class="checkbox-label">И еще вот что</span>
+            <div class="wish-content">
+              <textarea class="wish-input" rows="4"></textarea>
+              <p class="wish-preview"></p>
+            </div>
+          </div>
         </fieldset>
       </div>
       <div>
@@ -82,10 +89,18 @@
               <th>Напиток</th>
               <th>Молоко</th>
               <th>Дополнительно</th>
+              <th>Пожелания</th>
             </tr>
           </thead>
           <tbody class="order-table-body"></tbody>
         </table>
+        <div class="order-time-field">
+          <label for="order-time" class="order-time-label">Выберите время заказа</label>
+          <input type="time" id="order-time" class="order-time-input" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="confirm-button">Оформить</button>
+        </div>
       </div>
     </div>
 
