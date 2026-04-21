@@ -1,65 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <title>Заказ кофе</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <form>
+    <form class="order-form">
       <fieldset class="beverage">
+        <button type="button" class="remove-button" aria-label="Удалить напиток">
+          x
+        </button>
         <h4 class="beverage-count">Напиток №1</h4>
+
         <label class="field">
           <span class="label-text">Я буду</span>
-          <select>
-            <option value="espresso">Эспрессо</option>
-            <option value="capuccino" selected>Капучино</option>
-            <option value="cacao">Какао</option>
+          <select name="drink">
+            <option value="Эспрессо">Эспрессо</option>
+            <option value="Капучино" selected>Капучино</option>
+            <option value="Какао">Какао</option>
           </select>
         </label>
+
         <div class="field">
           <span class="checkbox-label">Сделайте напиток на</span>
           <label class="checkbox-field">
-            <input type="radio" name="milk" value="usual" checked />
+            <input type="radio" name="milk" value="обычном молоке" checked />
             <span>обычном молоке</span>
           </label>
           <label class="checkbox-field">
-            <input type="radio" name="milk" value="no-fat" />
+            <input type="radio" name="milk" value="обезжиренном молоке" />
             <span>обезжиренном молоке</span>
           </label>
           <label class="checkbox-field">
-            <input type="radio" name="milk" value="soy" />
+            <input type="radio" name="milk" value="соевом молоке" />
             <span>соевом молоке</span>
           </label>
           <label class="checkbox-field">
-            <input type="radio" name="milk" value="coconut" />
+            <input type="radio" name="milk" value="кокосовом молоке" />
             <span>кокосовом молоке</span>
           </label>
         </div>
+
         <div class="field">
           <span class="checkbox-label">Добавьте к напитку:</span>
           <label class="checkbox-field">
-            <input type="checkbox" name="options" value="whipped cream" />
+            <input type="checkbox" name="options" value="взбитые сливки" />
             <span>взбитых сливок</span>
           </label>
           <label class="checkbox-field">
-            <input type="checkbox" name="options" value="marshmallow" />
+            <input type="checkbox" name="options" value="зефирки" />
             <span>зефирок</span>
           </label>
           <label class="checkbox-field">
-            <input type="checkbox" name="options" value="chocolate" />
+            <input type="checkbox" name="options" value="шоколад" />
             <span>шоколад</span>
           </label>
           <label class="checkbox-field">
-            <input type="checkbox" name="options" value="cinnamon" />
+            <input type="checkbox" name="options" value="корица" />
             <span>корицу</span>
           </label>
         </div>
+
+        <label class="field wishes-field">
+          <span class="checkbox-label">И еще вот что</span>
+          <textarea
+            class="wishes-input"
+            name="wishes"
+            rows="4"
+            placeholder="Напишите пожелания к заказу"
+          ></textarea>
+        </label>
+
+        <p class="wishes-preview">
+          Текст пользователя:
+          <span class="wishes-preview-text"></span>
+        </p>
       </fieldset>
+
       <div>
         <button type="button" class="add-button">+ Добавить напиток</button>
       </div>
-      <div style="margin-top: 30px">
+      <div class="submit-row">
         <button type="submit" class="submit-button">Готово</button>
       </div>
     </form>
