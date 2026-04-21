@@ -28,9 +28,21 @@ document.querySelector("form").onclick = (event) => {
         }
         const originalBeverage = document.querySelector(".beverage");
         const newBeverage = originalBeverage.cloneNode(true);
-        const newId = maxId + 1;
-        newBeverage.setAttribute("data-id", `${newId}`)
-        newBeverage.querySelector(".beverage-count").textContent = `Напиток №${newId}`;
+        newBeverage.setAttribute("data-id", `${maxId + 1}`)
+        newBeverage.querySelector(".beverage-count").textContent = `Напиток №${maxId + 1}`;
+        const textArea = document.createElement("textarea");
+        const labelArea = document.createElement("label");
+        labelArea.textContent = "И еще что-то";
+        labelArea.style.display = "block";
+        const duplicatedText = document.createElement("p");
+        duplicatedText.style.display = "none";
+        newBeverage.appendChild(labelArea);
+        newBeverage.appendChild(textArea);
+        newBeverage.appendChild(duplicatedText);
+        const addButton = document.querySelector(".add-button");
+        f.insertBefore(newBeverage, addButton.parentElement);
+
+
 
         const radios = newBeverage.querySelectorAll('input[type="radio"]');
         radios.forEach(radio => {
@@ -50,8 +62,6 @@ document.querySelector("form").onclick = (event) => {
             select.value = 'capuccino';
         }
 
-        const addButton = document.querySelector(".add-button");
-        f.insertBefore(newBeverage, addButton.parentElement);
 
         updateBeveragesNumbering();
     }
@@ -101,6 +111,7 @@ function createOrderTable(beverages) {
                 </tr>
             </thead>
             <tbody>`;
+
 
     beverages.forEach(beverage => {
         const optionsText = beverage.options.length > 0 ? beverage.options.join(', ') : '';
@@ -178,3 +189,22 @@ const closeModalButton = document.querySelector('.close-modal-button');
 closeModalButton.addEventListener('click', () => {
     modalOverlay.classList.add('hidden');
 });
+
+
+
+
+
+
+
+
+
+
+document.querySelector("form").addEventListener("input", (event) => {
+    if (event.target.tagName === "TEXTAREA") {
+        const p = event.target.parentElement.querySelector("p");
+        if (p){
+            p.style.display = "block";
+            p.textContent = event.target.value;
+        }
+    }
+})
