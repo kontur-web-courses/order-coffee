@@ -1,10 +1,11 @@
-const orderForm = document.querySelector('.order-form');
 const beveragesContainer = document.querySelector('.beverages');
 const addButton = document.querySelector('.add-button');
+const readyButton = document.querySelector('.submit-button');
 const modalOverlay = document.querySelector('.modal-overlay');
 const modalCloseButton = document.querySelector('.modal-close');
 const modalCount = document.querySelector('.modal-count');
 const orderTableBody = document.querySelector('.order-table-body');
+const beverageTemplate = beveragesContainer.querySelector('.beverage').cloneNode(true);
 
 const milkLabels = {
   usual: 'обычное',
@@ -39,13 +40,15 @@ function getDrinkWord(count) {
   return 'напитков';
 }
 
-function updateBeverageIndexes() {
+function syncBeverages() {
   const beverages = beveragesContainer.querySelectorAll('.beverage');
+  const canRemove = beverages.length > 1;
 
   beverages.forEach((beverage, index) => {
     const number = index + 1;
     const title = beverage.querySelector('.beverage-count');
     const milkInputs = beverage.querySelectorAll('input[type="radio"]');
+    const removeButton = beverage.querySelector('.remove-beverage');
 
     title.textContent = `Напиток №${number}`;
 
@@ -56,35 +59,14 @@ function updateBeverageIndexes() {
     if (!beverage.querySelector('input[type="radio"]:checked') && milkInputs[0]) {
       milkInputs[0].checked = true;
     }
-  });
 
-  const removeButtons = beveragesContainer.querySelectorAll('.remove-beverage');
-  const disableRemove = beverages.length === 1;
-
-  removeButtons.forEach((button) => {
-    button.disabled = disableRemove;
+    removeButton.disabled = !canRemove;
   });
 }
 
 function addBeverage() {
-  const firstBeverage = beveragesContainer.querySelector('.beverage');
-  const newBeverage = firstBeverage.cloneNode(true);
-
-  const select = newBeverage.querySelector('select');
-  select.selectedIndex = 1;
-
-  const milkRadio = newBeverage.querySelectorAll('input[type="radio"]');
-  milkRadio.forEach((radio, index) => {
-    radio.checked = index === 0;
-  });
-
-  const optionsCheckboxes = newBeverage.querySelectorAll('input[type="checkbox"]');
-  optionsCheckboxes.forEach((checkbox) => {
-    checkbox.checked = false;
-  });
-
-  beveragesContainer.append(newBeverage);
-  updateBeverageIndexes();
+  beveragesContainer.append(beverageTemplate.cloneNode(true));
+  syncBeverages();
 }
 
 function removeBeverage(event) {
@@ -96,7 +78,7 @@ function removeBeverage(event) {
 
   const beverage = removeButton.closest('.beverage');
   beverage.remove();
-  updateBeverageIndexes();
+  syncBeverages();
 }
 
 function renderOrderInfo() {
@@ -108,9 +90,7 @@ function renderOrderInfo() {
 
   beverages.forEach((beverage) => {
     const selectedDrink = beverage.querySelector('select option:checked').textContent;
-    const selectedMilkInput =
-      beverage.querySelector('input[type="radio"]:checked') ||
-      beverage.querySelector('input[type="radio"]');
+    const selectedMilkInput = beverage.querySelector('input[type="radio"]:checked');
     const selectedMilkValue = selectedMilkInput ? selectedMilkInput.value : '';
     const selectedMilk = milkLabels[selectedMilkValue] || '-';
 
@@ -137,17 +117,8 @@ function closeModal() {
 
 addButton.addEventListener('click', addBeverage);
 beveragesContainer.addEventListener('click', removeBeverage);
-
-function handleReadyClick(event) {
-  event.preventDefault();
-  openModal();
-}
-
-orderForm.addEventListener('submit', handleReadyClick);
-
-const submitButton = orderForm.querySelector('.submit-button');
-submitButton.addEventListener('click', handleReadyClick);
+readyButton.addEventListener('click', openModal);
 
 modalCloseButton.addEventListener('click', closeModal);
 
-updateBeverageIndexes();
+syncBeverages();
