@@ -1,47 +1,112 @@
 .beverage {
-    border: 1px solid #eee;
-    margin: 15px 0;
-    padding: 15px;
+  border: 1px solid #eee;
+  margin: 15px 0;
+  padding: 15px;
 }
 
 .beverage-count {
-    margin: 0 0 15px;
+  margin: 0 0 15px;
 }
 
 .field {
-    display: block;
-    margin-bottom: 10px;
+  display: block;
+  margin-bottom: 10px;
 }
 
 .label-text {
-    display: inline-block;
-    width: 80px;
+  display: inline-block;
+  width: 80px;
 }
 
 .checkbox-label {
-    margin-bottom: 5px;
-    display: inline-block;
+  margin-bottom: 5px;
+  display: inline-block;
 }
 
 .checkbox-field {
-    margin: 5px 0;
-    display: block;
+  margin: 5px 0;
+  display: block;
 }
 
 .add-button {
-    border: none;
-    background: none;
-    padding: 10px;
-    color: rgba(0, 27, 255, 0.82);
-    font-size: 14px;
-    text-decoration: underline dashed;
-    cursor: pointer;
+  border: none;
+  background: none;
+  padding: 10px;
+  color: rgba(0, 27, 255, 0.82);
+  font-size: 14px;
+  text-decoration: underline dashed;
+  cursor: pointer;
 }
 
 .submit-button {
-    font-size: 16px;
-    padding: 7px 15px;
-    border: 2px solid orange;
-    border-radius: 5px;
+  font-size: 16px;
+  padding: 7px 15px;
+  border: 2px solid orange;
+  border-radius: 5px;
 }
 
+.hidden {
+  display: none !important;
+}
+
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#lightbox-toggle:not(:checked) ~ .lightbox-overlay {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 500px;
+  min-height: 200px;
+  padding: 20px;
+  background-color: #fff;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+#lightbox-message {
+  font-size: large;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.order-table th,
+.order-table td {
+  border: 1px solid #ccc;
+  padding: 6px;
+}
+
+
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
