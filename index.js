@@ -37,18 +37,32 @@ const modal = document.getElementById('modal');
 const openModal = document.getElementById('openModal');
 const closeModal = document.getElementById('closeModal');
 
-// Открытие
+function get(counter) {
+    let word = 'напитков';
+    const strCounter = counter.toString();
+    if ((strCounter.slice(-1) === '2' || strCounter.slice(-1) === '3' || strCounter.slice(-1) === '4')
+        && !(counter % 100 >= 12 && counter % 100 <= 14)) {
+        word = 'напитка';
+    } else if(strCounter.slice(-1) === '1') {
+        word = 'напиток';
+    }
+    return word;
+}
+
 openModal.addEventListener('click', () => {
     modal.classList.add('active');
+    const counter = document.querySelectorAll('.beverage').length ;
+    const word = get(counter);
+    document.getElementById('modalText').textContent = `Вы заказали ${counter} ${word}`;
 });
 
-// Закрытие
+
 closeModal.addEventListener('click', () => {
     modal.classList.remove('active');
     console.log('closeModal');
 });
 
-// Закрытие при клике на фон
+
 window.addEventListener('click', (event) => {
     if (event.target === modal) {
         modal.classList.remove('active');
