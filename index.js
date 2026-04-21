@@ -6,6 +6,7 @@ let realCount = 1;
 let numDrink = 1;
 openBtn.addEventListener('click', (e) => {
     e.preventDefault();
+    updateModalMessage();
     modal.classList.add('active');
 });
 
@@ -40,7 +41,7 @@ container.addEventListener('click', (e) => {
 });
 
 document.getElementsByClassName('add-button')[0].addEventListener('click', (e) => {
-    e.target.insertAdjacentHTML( "beforebegin", `<fieldset class="label">
+    e.target.insertAdjacentHTML( "beforebegin", `<fieldset class="beverage">
         <div class="beverage-close-container">
           <h4 class="beverage-count">Напиток №${++numDrink}</h4>
           <span class="label-close" id="beverage-cross">&times;</span>
