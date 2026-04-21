@@ -60,7 +60,15 @@
         <button type="button" class="add-button">+ Добавить напиток</button>
       </div>
       <div style="margin-top: 30px">
-        <button type="submit" class="submit-button">Готово</button>
+        <button type="submit" class="submit-button" id="submit">Готово</button>
+
+        <div class="modal-overlay" id="modal">
+          <div class="modal-content">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <h2>Заказ принят!</h2>
+          </div>
+        </div>
+
       </div>
     </form>
 
