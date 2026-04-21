@@ -45,3 +45,63 @@
     border-radius: 5px;
 }
 
+.beverage {
+    position: relative;
+}
+
+
+.close-btn {
+    color: red;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal {
+  position: relative;
+  width: 500px;
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.note-wrapper {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+textarea {
+    width: 200px;
+    resize: vertical;
+}
+
+.note-preview {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+}

@@ -55,6 +55,13 @@
             <span>корицу</span>
           </label>
         </div>
+        <div class="field">
+          <label class="checkbox-label" for="note">И еще вот что</label>
+          <div class="note-wrapper">
+            <textarea id="note" name="note" rows="3"></textarea>
+            <div class="note-preview"></div>
+          </div>
+        </div>
       </fieldset>
       <div>
         <button type="button" class="add-button">+ Добавить напиток</button>
@@ -63,7 +70,20 @@
         <button type="submit" class="submit-button">Готово</button>
       </div>
     </form>
+    <div class="overlay hidden">
+      <div class="modal">
+        <button class="modal-close">✕</button>
+        <p></p>
+        <table class="ready_table">
+      </table>
+      <label class="field">
+        <span>Выберите время заказа</span>
+        <input type="time" class="order-time">
+      </label>
 
+      <button class="order-btn">Оформить</button>
+      </div>
+    </div>
     <script src="index.js"></script>
   </body>
 </html>
