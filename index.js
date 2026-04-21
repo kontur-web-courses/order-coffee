@@ -1,14 +1,18 @@
 const modal = document.getElementById('modal');
 const openBtn = document.getElementById('submit');
 const closeBtn = document.getElementById('closeModalBtn');
+const orderMessage = document.getElementById('orderMessage');
+
 let numDrink = 1;
+
 openBtn.addEventListener('click', (e) => {
     e.preventDefault();
+    updateModalMessage();
     modal.classList.add('active');
 });
 
 closeBtn.addEventListener('click', () => {
-  modal.classList.remove('active');
+modal.classList.remove('active');
 });
 
 modal.addEventListener('click', (e) => {
@@ -80,3 +84,25 @@ document.getElementsByClassName('add-button')[0].addEventListener('click', (e) =
       </fieldset>`)
 })
 
+function getDrinkWordForm(count) {
+  const lastTwoDigits = count % 100;
+  const lastDigit = count % 10;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
+    return 'напитков';
+  }
+  if (lastDigit === 1) {
+    return 'напиток';
+  }
+  if (lastDigit >= 2 && lastDigit <= 4) {
+    return 'напитка';
+  }
+  return 'напитков';
+}
+
+function updateModalMessage() {
+  const beverageBlocks = document.querySelectorAll('.beverage');
+  const count = beverageBlocks.length;
+  const wordForm = getDrinkWordForm(count);
+  orderMessage.textContent = `Вы заказали ${count} ${wordForm}`;
+}
