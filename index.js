@@ -2,6 +2,7 @@ const modal = document.getElementById('modal');
 const openBtn = document.getElementById('submit');
 const closeBtn = document.getElementById('closeModalBtn');
 let numDrink = 1;
+let realCount = 1;
 openBtn.addEventListener('click', (e) => {
     e.preventDefault();
     modal.classList.add('active');
@@ -25,11 +26,23 @@ document.addEventListener('keydown', (e) => {
 
 document.getElementById('closeModalBtn').addEventListener('click', () => {})
 
+const container = document.querySelector('.form');
+
+container.addEventListener('click', (e) => {
+    if (e.target.classList.contains('label-close')) {
+        const fieldset = e.target.closest('.label');
+        if (fieldset && realCount !== 1) {
+            fieldset.remove();
+            realCount--;
+        }
+    }
+});
+
 document.getElementsByClassName('add-button')[0].addEventListener('click', (e) => {
-    e.target.insertAdjacentHTML( "beforebegin", `<fieldset class="beverage">
+    e.target.insertAdjacentHTML( "beforebegin", `<fieldset class="label">
         <div class="beverage-close-container">
           <h4 class="beverage-count">Напиток №${++numDrink}</h4>
-          <span class="close" id="beverage-cross">&times;</span>
+          <span class="label-close" id="beverage-cross">&times;</span>
         </div>
         <label class="field">
           <span class="label-text">Я буду</span>
@@ -78,5 +91,6 @@ document.getElementsByClassName('add-button')[0].addEventListener('click', (e) =
           </label>
         </div>
       </fieldset>`)
+    realCount++;
 })
 
