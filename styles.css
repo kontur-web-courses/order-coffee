@@ -74,11 +74,15 @@
     position: fixed;
     inset: 0;
     z-index: 1000;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     padding: 20px;
     background: rgba(0, 0, 0, 0.45);
+}
+
+.modal-overlay.is-open {
+    display: flex;
 }
 
 .modal {

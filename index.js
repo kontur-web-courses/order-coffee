@@ -45,13 +45,17 @@ function updateBeverageIndexes() {
   beverages.forEach((beverage, index) => {
     const number = index + 1;
     const title = beverage.querySelector('.beverage-count');
-    const milkInputs = beverage.querySelectorAll('input[type="radio"][name^="milk"]');
+    const milkInputs = beverage.querySelectorAll('input[type="radio"]');
 
     title.textContent = `Напиток №${number}`;
 
     milkInputs.forEach((input) => {
       input.name = `milk-${number}`;
     });
+
+    if (!beverage.querySelector('input[type="radio"]:checked') && milkInputs[0]) {
+      milkInputs[0].checked = true;
+    }
   });
 
   const removeButtons = beveragesContainer.querySelectorAll('.remove-beverage');
@@ -104,7 +108,10 @@ function renderOrderInfo() {
 
   beverages.forEach((beverage) => {
     const selectedDrink = beverage.querySelector('select option:checked').textContent;
-    const selectedMilkValue = beverage.querySelector('input[type="radio"]:checked').value;
+    const selectedMilkInput =
+      beverage.querySelector('input[type="radio"]:checked') ||
+      beverage.querySelector('input[type="radio"]');
+    const selectedMilkValue = selectedMilkInput ? selectedMilkInput.value : '';
     const selectedMilk = milkLabels[selectedMilkValue] || '-';
 
     const selectedOptions = Array.from(
@@ -121,20 +128,25 @@ function renderOrderInfo() {
 
 function openModal() {
   renderOrderInfo();
-  modalOverlay.hidden = false;
+  modalOverlay.classList.add('is-open');
 }
 
 function closeModal() {
-  modalOverlay.hidden = true;
+  modalOverlay.classList.remove('is-open');
 }
 
 addButton.addEventListener('click', addBeverage);
 beveragesContainer.addEventListener('click', removeBeverage);
 
-orderForm.addEventListener('submit', (event) => {
+function handleReadyClick(event) {
   event.preventDefault();
   openModal();
-});
+}
+
+orderForm.addEventListener('submit', handleReadyClick);
+
+const submitButton = orderForm.querySelector('.submit-button');
+submitButton.addEventListener('click', handleReadyClick);
 
 modalCloseButton.addEventListener('click', closeModal);
 
