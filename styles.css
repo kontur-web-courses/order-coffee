@@ -61,29 +61,29 @@
 
 
 .modal {
-    display: none; /* Скрыто по умолчанию */
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
     height: 100%;
     width: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Затемнение */
+    background-color: rgba(0, 0, 0, 0.5);
     align-items: center;
     justify-content: center;
     z-index: 1000;
 }
 
 .modal.active {
-    display: flex; /* Показываем, когда есть класс active */
+    display: flex;
     justify-content: center;
     align-items: center;
 
-    width: 500px;
-    max-width: 90%;
+
 }
 
 .modal-content {
     background-color: white;
     padding: 20px;
     border-radius: 5px;
+    width: 500px;
 }
