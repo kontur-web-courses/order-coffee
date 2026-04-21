@@ -33,8 +33,22 @@ const modalOverlay = document.querySelector('.modal-overlay');
 const modalCloseButton = document.querySelector('.modal-close');
 const form = document.querySelector('form');
 
+function getDrinkWord(n) {
+  let n100 = Math.abs(n) % 100;
+  let n10 = n100 % 10;
+  if (n100 >= 11 && n100 <= 19) return 'напитков';
+  if (n10 >= 2 && n10 <= 4) return 'напитка';
+  if (n10 === 1) return 'напиток';
+  return 'напитков';
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  
+  const formsCount = document.querySelectorAll('.beverage').length;
+  const drinkWord = getDrinkWord(formsCount);
+  document.querySelector('.modal-drink-count').textContent = `Вы заказали ${formsCount} ${drinkWord}`;
+  
   modalOverlay.classList.remove('hidden');
 });
 
