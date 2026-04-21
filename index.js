@@ -22,9 +22,15 @@ document.addEventListener('keydown', (e) => {
     modal.classList.remove('active');
   }
 });
+
+document.getElementById('closeModalBtn').addEventListener('click', () => {})
+
 document.getElementsByClassName('add-button')[0].addEventListener('click', (e) => {
     e.target.insertAdjacentHTML( "beforebegin", `<fieldset class="beverage">
-        <h4 class="beverage-count">Напиток №${++numDrink}</h4>
+        <div class="beverage-close-container">
+          <h4 class="beverage-count">Напиток №${++numDrink}</h4>
+          <span class="close" id="beverage-cross">&times;</span>
+        </div>
         <label class="field">
           <span class="label-text">Я буду</span>
           <select>
@@ -73,3 +79,4 @@ document.getElementsByClassName('add-button')[0].addEventListener('click', (e) =
         </div>
       </fieldset>`)
 })
+
