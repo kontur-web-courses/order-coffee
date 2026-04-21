@@ -68,6 +68,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    box-shadow: 2px black;
 }
 
 .modal-content {
@@ -87,4 +88,27 @@
     background: none;
     border: none;
     cursor: pointer;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-family: sans-serif;
+}
+
+.order-table th,
+.order-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+.order-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.order-table tr:nth-child(even) {
+    background-color: #f9f9f9;
 }
