@@ -10,10 +10,19 @@ document.querySelector('.add-button').addEventListener('click', () => {
   newForm.querySelector('.beverage-count').textContent = `Напиток №${drinkCount}`;
   
   const milkRadios = newForm.querySelectorAll('input[type="radio"]');
-  milkRadios.forEach(radio => {
+  milkRadios.forEach((radio, index) => {
     radio.name = `milk${drinkCount}`;
+    radio.checked = index === 0;
   });
-  
+
+  const checkboxes = newForm.querySelectorAll('input[type="checkbox"]');
+  checkboxes.forEach(checkbox => {
+    checkbox.checked = false;
+  });
+
+  const select = newForm.querySelector('select');
+  select.value = 'espresso';
+
   firstForm.parentNode.insertBefore(newForm, document.querySelector('.add-button').parentNode);
   
   updateRemoveButtons();
@@ -49,11 +58,19 @@ function getMilkText(value) {
 }
 
 function getAdditionalText(fieldset) {
+  const dictionary = {
+    'взбитых сливок': 'взбитые сливки',
+    'зефирок': 'зефирки',
+    'шоколад': 'шоколад',
+    'корицу': 'корица'
+  };
+  
   const checkedOptions = Array.from(fieldset.querySelectorAll('input[type="checkbox"]:checked'));
   return checkedOptions
     .map(checkbox => {
       const label = checkbox.closest('label');
-      return label ? label.innerText.trim() : checkbox.value;
+      const text = label ? label.innerText.trim() : checkbox.value;
+      return dictionary[text] || text;
     })
     .join(', ');
 }
