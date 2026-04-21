@@ -102,7 +102,7 @@ function getDrinkWordForm(count) {
 
 function updateModalMessage() {
   const beverageBlocks = document.querySelectorAll('.beverage');
-  const count = beverageBlocks.length;
+  const count = numDrink;
   const wordForm = getDrinkWordForm(count);
   orderMessage.textContent = `Вы заказали ${count} ${wordForm}`;
 }
