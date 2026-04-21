@@ -1,3 +1,17 @@
+.beverage-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+}
+
+.clear-icon {
+    font-size: 30px;
+    cursor: pointer;
+    color: #888;
+    display: block;
+}
+
+
 .beverage {
     border: 1px solid #eee;
     margin: 15px 0;
@@ -45,3 +59,31 @@
     border-radius: 5px;
 }
 
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    width: 500px;
+}
