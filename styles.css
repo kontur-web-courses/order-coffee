@@ -9,7 +9,7 @@
     margin: 0 0 15px;
 }
 
-.remove-beverage {
+.remove-beverage, .modal-close {
     position: absolute;
     top: 8px;
     right: 8px;
@@ -95,21 +95,6 @@
     box-sizing: border-box;
 }
 
-.modal-close {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 28px;
-    height: 28px;
-    border: none;
-    border-radius: 4px;
-    background: transparent;
-    color: #707070;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-}
-
 .modal-close:hover {
     background-color: #f4f4f4;
 }
@@ -127,8 +112,7 @@
     border-collapse: collapse;
 }
 
-.order-table th,
-.order-table td {
+.order-table th, .order-table td {
     border: 1px solid #e6e6e6;
     text-align: left;
     padding: 8px;
