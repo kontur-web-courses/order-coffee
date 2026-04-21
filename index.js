@@ -1,4 +1,27 @@
-numDrink = 1;
+const modal = document.getElementById('modal');
+const openBtn = document.getElementById('submit');
+const closeBtn = document.getElementById('closeModalBtn');
+const numDrink = 1;
+openBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.classList.add('active');
+});
+
+closeBtn.addEventListener('click', () => {
+  modal.classList.remove('active');
+});
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    modal.classList.remove('active');
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('active')) {
+    modal.classList.remove('active');
+  }
+});
 document.getElementsByClassName('add-button')[0].addEventListener('click', (e) => {
     e.target.insertAdjacentHTML( "beforebegin", `<fieldset class="beverage">
         <h4 class="beverage-count">Напиток №${++numDrink}</h4>
