@@ -1,7 +1,12 @@
 .beverage {
+    position: relative;
     border: 1px solid #eee;
     margin: 15px 0;
     padding: 15px;
+}
+
+.beverage input{
+    accent-color: #d36a99;
 }
 
 .beverage-count {
@@ -41,7 +46,57 @@
 .submit-button {
     font-size: 16px;
     padding: 7px 15px;
-    border: 2px solid orange;
+    border: 2px solid #d26998;
     border-radius: 5px;
 }
 
+.delete-button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+}
+
+
+
+.modal {
+    min-height: 50px;
+    padding: 10px;
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: auto;
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 1px;
+    z-index: 9;
+    flex-direction: column;
+}
+.modal.open { display: block; }
+.modal-content {
+    background-color: white;
+    margin: 15% auto; padding: 20px; width: 50%;
+}
+.modal-close-button{
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-radius: 1px;
+    background-color: #d36a99;
+    z-index: 10;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    border: 2px solid #d36a99;
+}
+
+th, td {
+    border: 1px solid #d36a99;
+    padding: 10px 15px;
+    text-align: left;
+}
