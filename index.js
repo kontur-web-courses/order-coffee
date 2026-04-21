@@ -1,7 +1,7 @@
 const modal = document.getElementById('modal');
 const openBtn = document.getElementById('submit');
 const closeBtn = document.getElementById('closeModalBtn');
-const numDrink = 1;
+let numDrink = 1;
 openBtn.addEventListener('click', (e) => {
     e.preventDefault();
     modal.classList.add('active');
