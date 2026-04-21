@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <title>Заказ кофе</title>
     <link rel="stylesheet" href="styles.css" />
-    <script src="index.js"></script>
+<!--    <script src="index.js"></script>-->
   </head>
   <body>
     <form>
       <fieldset class="beverage" data-id="1">
         <h4 class="beverage-count">Напиток №1</h4>
         <div class="del_form" style="display: flex; align-items: center; justify-content: right;">
-          <button>❌</button>
+          <button class="remove-button">❌</button>
         </div>
         <label class="field">
           <span class="label-text">Я буду</span>
@@ -60,14 +60,20 @@
           </label>
         </div>
       </fieldset>
+
       <div>
         <button type="button" class="add-button">+ Добавить напиток</button>
       </div>
+
       <div style="margin-top: 30px">
         <button type="submit" class="submit-button">Готово</button>
       </div>
-      <div class = "modal_window">
-        <h3>АААААА</h3>
+
+      <div class="modal-overlay hidden" id="order-modal">
+        <div class="modal-content">
+          <button type="button" class="close-modal-button">❌</button>
+          <p>Вы заказали <span id="beverages-quantity">0</span> <span id="beverages-word">напитков</span>!</p>
+        </div>
       </div>
     </form>
 
