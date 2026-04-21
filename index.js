@@ -29,6 +29,25 @@ document.addEventListener('click', (e) => {
   }
 });
 
+const modalOverlay = document.querySelector('.modal-overlay');
+const modalCloseButton = document.querySelector('.modal-close');
+const form = document.querySelector('form');
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  modalOverlay.classList.remove('hidden');
+});
+
+modalCloseButton.addEventListener('click', () => {
+  modalOverlay.classList.add('hidden');
+});
+
+modalOverlay.addEventListener('click', (event) => {
+  if (event.target === modalOverlay) {
+    modalOverlay.classList.add('hidden');
+  }
+});
+
 function updateRemoveButtons() {
   const forms = document.querySelectorAll('.beverage');
   forms.forEach(form => {
