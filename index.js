@@ -10,8 +10,11 @@ openBtn.addEventListener('click', (e) => {
     modal.classList.add('active');
 });
 
-closeBtn.addEventListener('click', () => {
-    modal.classList.remove('active');
+closeBtn.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.classList.remove('active');
+    }
+
 });
 
 modal.addEventListener('click', (e) => {
@@ -32,7 +35,7 @@ const container = document.querySelector('.form');
 
 container.addEventListener('click', (e) => {
     if (e.target.classList.contains('label-close')) {
-        const fieldset = e.target.closest('.label');
+        const fieldset = e.target.closest('.beverage');
         if (fieldset && realCount !== 1) {
             fieldset.remove();
             realCount--;
@@ -57,19 +60,19 @@ document.getElementsByClassName('add-button')[0].addEventListener('click', (e) =
         <div class="field">
           <span class="checkbox-label">Сделайте напиток на</span>
           <label class="checkbox-field">
-            <input type="radio" name="milk" value="usual" checked />
+            <input type="radio" name="milk${numDrink}" value="usual" checked />
             <span>обычном молоке</span>
           </label>
           <label class="checkbox-field">
-            <input type="radio" name="milk" value="no-fat" />
+            <input type="radio" name="milk${numDrink}" value="no-fat" />
             <span>обезжиренном молоке</span>
           </label>
           <label class="checkbox-field">
-            <input type="radio" name="milk" value="soy" />
+            <input type="radio" name="milk${numDrink}" value="soy" />
             <span>соевом молоке</span>
           </label>
           <label class="checkbox-field">
-            <input type="radio" name="milk" value="coconut" />
+            <input type="radio" name="milk${numDrink}" value="coconut" />
             <span>кокосовом молоке</span>
           </label>
         </div>
