@@ -8,7 +8,10 @@
   <body>
     <form>
       <fieldset class="beverage">
-        <h4 class="beverage-count">Напиток №1</h4>
+        <div class="header-wrapper">
+          <h4 class="beverage-count">Напиток №1</h4>
+          <h4 class="cross">X</h4>
+        </div>
         <label class="field">
           <span class="label-text">Я буду</span>
           <select>
@@ -54,6 +57,11 @@
             <input type="checkbox" name="options" value="cinnamon" />
             <span>корицу</span>
           </label>
+        </div>
+        <div class="field">
+            <span class="checkbox-label">И еще вот что</span>
+            <textarea class="custom-note" rows="3"></textarea>
+            <div class="note-preview"></div>
         </div>
       </fieldset>
       <div>
