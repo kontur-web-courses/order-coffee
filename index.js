@@ -17,3 +17,17 @@ document.addEventListener('click', function (event) {
         );
     }
 });
+
+document.addEventListener('click', function (event) {
+
+    if (event.target.classList.contains('clear-icon')) {
+        const beverage = event.target.closest('.beverage');
+
+        const all = document.querySelectorAll('.beverage');
+        if (all.length === 1) {
+            return;
+        }
+
+        beverage.remove();
+    }
+});

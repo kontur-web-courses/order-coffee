@@ -1,3 +1,16 @@
+.beverage-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+}
+.clear-icon {
+    font-size: 30px;
+    cursor: pointer;
+    color: #888;
+    display: block;
+}
+
+
 .beverage {
     border: 1px solid #eee;
     margin: 15px 0;
