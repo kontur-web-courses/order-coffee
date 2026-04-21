@@ -90,6 +90,28 @@
     margin-top: 0;
 }
 
+.modal-order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.modal-order-table th,
+.modal-order-table td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.modal-order-table th {
+    background: #f7f7f7;
+}
+
+.modal-order-table td {
+    vertical-align: top;
+}
+
 .modal-close {
     position: absolute;
     top: 14px;

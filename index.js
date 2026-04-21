@@ -33,6 +33,51 @@ const modalOverlay = document.querySelector('.modal-overlay');
 const modalCloseButton = document.querySelector('.modal-close');
 const form = document.querySelector('form');
 
+function getMilkText(value) {
+  switch (value) {
+    case 'usual':
+      return 'обычное';
+    case 'no-fat':
+      return 'обезжиренное';
+    case 'soy':
+      return 'соевое';
+    case 'coconut':
+      return 'кокосовое';
+    default:
+      return '';
+  }
+}
+
+function getAdditionalText(fieldset) {
+  const checkedOptions = Array.from(fieldset.querySelectorAll('input[type="checkbox"]:checked'));
+  return checkedOptions
+    .map(checkbox => {
+      const label = checkbox.closest('label');
+      return label ? label.innerText.trim() : checkbox.value;
+    })
+    .join(', ');
+}
+
+function buildOrderTable() {
+  const tbody = document.querySelector('.modal-order-table tbody');
+  tbody.innerHTML = '';
+
+  const forms = document.querySelectorAll('.beverage');
+  forms.forEach(fieldset => {
+    const drinkName = fieldset.querySelector('select').selectedOptions[0].textContent;
+    const milkValue = fieldset.querySelector('input[type="radio"]:checked')?.value || '';
+    const additionalText = getAdditionalText(fieldset);
+
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${drinkName}</td>
+      <td>${getMilkText(milkValue)}</td>
+      <td>${additionalText}</td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
 function getDrinkWord(n) {
   let n100 = Math.abs(n) % 100;
   let n10 = n100 % 10;
@@ -49,6 +94,7 @@ form.addEventListener('submit', (event) => {
   const drinkWord = getDrinkWord(formsCount);
   document.querySelector('.modal-drink-count').textContent = `Вы заказали ${formsCount} ${drinkWord}`;
   
+  buildOrderTable();
   modalOverlay.classList.remove('hidden');
 });
 
