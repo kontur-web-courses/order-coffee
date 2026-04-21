@@ -31,3 +31,26 @@ document.addEventListener('click', function (event) {
         beverage.remove();
     }
 });
+
+
+const modal = document.getElementById('modal');
+const openModal = document.getElementById('openModal');
+const closeModal = document.getElementById('closeModal');
+
+// Открытие
+openModal.addEventListener('click', () => {
+    modal.classList.add('active');
+});
+
+// Закрытие
+closeModal.addEventListener('click', () => {
+    modal.classList.remove('active');
+    console.log('closeModal');
+});
+
+// Закрытие при клике на фон
+window.addEventListener('click', (event) => {
+    if (event.target === modal) {
+        modal.classList.remove('active');
+    }
+});

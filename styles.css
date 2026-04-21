@@ -3,6 +3,7 @@
     display: flex;
     justify-content: space-between;
 }
+
 .clear-icon {
     font-size: 30px;
     cursor: pointer;
@@ -58,3 +59,31 @@
     border-radius: 5px;
 }
 
+
+.modal {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Затемнение */
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex; /* Показываем, когда есть класс active */
+    justify-content: center;
+    align-items: center;
+
+    width: 500px;
+    max-width: 90%;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+}
